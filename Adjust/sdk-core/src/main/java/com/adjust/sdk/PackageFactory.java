@@ -206,7 +206,8 @@ public class PackageFactory {
                                                                  final AdjustConfig adjustConfig,
                                                                  final DeviceInfo deviceInfo,
                                                                  final GlobalParameters globalParameters,
-                                                                 final FirstSessionDelayManager firstSessionDelayManager) {
+                                                                 final FirstSessionDelayManager firstSessionDelayManager,
+                                                                 final ActivityHandler.InternalState internalState) {
         if (preinstallPayload == null || preinstallPayload.length() == 0) {
             return null;
         }
@@ -221,6 +222,7 @@ public class PackageFactory {
                 firstSessionDelayManager,
                 now);
 
+        clickPackageBuilder.internalState = internalState;
         clickPackageBuilder.preinstallPayload = preinstallPayload;
         clickPackageBuilder.preinstallLocation = preinstallLocation;
 

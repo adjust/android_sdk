@@ -175,6 +175,8 @@ public class ActivityHandler
         boolean sessionResponseProcessed;
         boolean preinstallHasBeenRead;
         Boolean foregroundOrElseBackground;
+        long sdkInitAt;
+        long sdkStartedAt;
 
         public boolean isEnabled() {
             return enabled;
@@ -255,6 +257,7 @@ public class ActivityHandler
 
         executor = new SingleThreadCachedScheduler("ActivityHandler");
         internalState = new InternalState();
+        internalState.sdkInitAt = System.currentTimeMillis();
 
         // enabled by default
         internalState.enabled = adjustConfig.startEnabled != null ? adjustConfig.startEnabled : true;
@@ -1182,6 +1185,7 @@ public class ActivityHandler
     }
 
     void initI() {
+        internalState.sdkStartedAt = System.currentTimeMillis();
         SESSION_INTERVAL = AdjustFactory.getSessionInterval();
         SUBSESSION_INTERVAL = AdjustFactory.getSubsessionInterval();
         // get timer values
@@ -3321,6 +3325,7 @@ public class ActivityHandler
         long now = System.currentTimeMillis();
         PackageBuilder packageBuilder = new PackageBuilder(
           adjustConfig, deviceInfo, activityState, globalParameters, firstSessionDelayManager, now);
+        packageBuilder.internalState = internalState;
         ActivityPackage verificationPackage = packageBuilder.buildVerificationPackage(event, callback);
         if (verificationPackage == null) {
             logger.warn("Purchase verification aborted because verification package is null");
@@ -3691,6 +3696,7 @@ public class ActivityHandler
         long now = System.currentTimeMillis();
         PackageBuilder packageBuilder = new PackageBuilder(
                 adjustConfig, deviceInfo, activityState, globalParameters, firstSessionDelayManager, now);
+        packageBuilder.internalState = internalState;
 
         ActivityPackage activityPackage =
                 packageBuilder.buildThirdPartySharingPackage(adjustThirdPartySharing);

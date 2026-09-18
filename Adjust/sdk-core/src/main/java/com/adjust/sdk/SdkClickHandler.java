@@ -219,7 +219,8 @@ public class SdkClickHandler implements ISdkClickHandler {
                         activityHandler.getAdjustConfig(),
                         activityHandler.getDeviceInfo(),
                         activityHandler.getGlobalParameters(),
-                        activityHandler.getFirstSessionDelayManager());
+                        activityHandler.getFirstSessionDelayManager(),
+                        activityHandler.getInternalState());
 
                 // Send preinstall info sdk_click package.
                 sendSdkClick(sdkClickPackage);
