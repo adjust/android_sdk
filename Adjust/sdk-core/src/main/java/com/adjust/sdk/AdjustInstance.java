@@ -458,6 +458,14 @@ public class AdjustInstance {
         }
     }
 
+    public void setExternalUserId(final Context context, final String externalUserId) {
+        SharedPreferencesManager.getDefaultInstance(context).setExternalUserId(externalUserId);
+    }
+
+    public void removeExternalUserId(final Context context) {
+        SharedPreferencesManager.getDefaultInstance(context).removeExternalUserId();
+    }
+
     /**
      * Called to forget the user in accordance with GDPR law.
      *

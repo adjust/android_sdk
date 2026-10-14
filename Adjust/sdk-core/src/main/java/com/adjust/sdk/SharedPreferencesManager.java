@@ -32,6 +32,10 @@ public class SharedPreferencesManager {
      */
     private static final String PREFS_KEY_PUSH_TOKEN = "push_token";
 
+    private static final String PREFS_KEY_EXTERNAL_USER_ID = "external_user_id";
+
+    private static final String PREFS_KEY_EXTERNAL_USER_LOGGED_IN = "external_user_logged_in";
+
     /**
      * Key name for info about whether install has been tracked or not.
      */
@@ -351,6 +355,29 @@ public class SharedPreferencesManager {
      */
     public synchronized void removePushToken() {
         remove(PREFS_KEY_PUSH_TOKEN);
+    }
+
+    public synchronized void setExternalUserId(final String externalUserId) {
+        if (TextUtils.isEmpty(externalUserId)) {
+            removeExternalUserId();
+            return;
+        }
+
+        saveString(PREFS_KEY_EXTERNAL_USER_ID, externalUserId);
+        saveBoolean(PREFS_KEY_EXTERNAL_USER_LOGGED_IN, true);
+    }
+
+    public synchronized String getExternalUserId() {
+        return getString(PREFS_KEY_EXTERNAL_USER_ID);
+    }
+
+    public synchronized boolean getExternalUserLoggedIn() {
+        return getBoolean(PREFS_KEY_EXTERNAL_USER_LOGGED_IN, false);
+    }
+
+    public synchronized void removeExternalUserId() {
+        remove(PREFS_KEY_EXTERNAL_USER_ID);
+        remove(PREFS_KEY_EXTERNAL_USER_LOGGED_IN);
     }
 
     /**

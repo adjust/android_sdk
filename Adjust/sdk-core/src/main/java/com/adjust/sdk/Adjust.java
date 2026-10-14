@@ -242,6 +242,27 @@ public class Adjust {
     }
 
     /**
+     * Called to set external user ID.
+     *
+     * @param context Application context
+     * @param externalUserId External user ID
+     */
+    public static void setExternalUserId(final Context context, final String externalUserId) {
+        AdjustInstance adjustInstance = Adjust.getDefaultInstance();
+        adjustInstance.setExternalUserId(extractApplicationContext(context), externalUserId);
+    }
+
+    /**
+     * Called to remove external user ID.
+     *
+     * @param context Application context
+     */
+    public static void removeExternalUserId(final Context context) {
+        AdjustInstance adjustInstance = Adjust.getDefaultInstance();
+        adjustInstance.removeExternalUserId(extractApplicationContext(context));
+    }
+
+    /**
      * Called to forget the user in accordance with GDPR law.
      *
      * @param context Application context
