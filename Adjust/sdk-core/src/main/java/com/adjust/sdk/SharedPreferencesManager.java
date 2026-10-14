@@ -377,7 +377,6 @@ public class SharedPreferencesManager {
 
     public synchronized void removeExternalUserId() {
         remove(PREFS_KEY_EXTERNAL_USER_ID);
-        remove(PREFS_KEY_EXTERNAL_USER_LOGGED_IN);
     }
 
     /**
