@@ -358,7 +358,7 @@ public class SharedPreferencesManager {
     }
 
     public synchronized void setExternalUserId(final String externalUserId) {
-        if (TextUtils.isEmpty(externalUserId)) {
+        if (externalUserId == null || TextUtils.isEmpty(externalUserId)) {
             removeExternalUserId();
             return;
         }

@@ -458,10 +458,21 @@ public class AdjustInstance {
         }
     }
 
+    /**
+     * Called to set external user ID.
+     *
+     * @param context Application context
+     * @param externalUserId External user ID
+     */
     public void setExternalUserId(final Context context, final String externalUserId) {
         SharedPreferencesManager.getDefaultInstance(context).setExternalUserId(externalUserId);
     }
 
+    /**
+     * Called to remove external user ID.
+     *
+     * @param context Application context
+     */
     public void removeExternalUserId(final Context context) {
         SharedPreferencesManager.getDefaultInstance(context).removeExternalUserId();
     }
