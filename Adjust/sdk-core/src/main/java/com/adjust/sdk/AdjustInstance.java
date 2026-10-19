@@ -3,6 +3,7 @@ package com.adjust.sdk;
 import android.net.Uri;
 import android.content.Context;
 import android.os.Handler;
+import android.text.TextUtils;
 
 import com.adjust.sdk.scheduler.AsyncTaskExecutor;
 import com.adjust.sdk.scheduler.SingleThreadCachedScheduler;
@@ -475,6 +476,22 @@ public class AdjustInstance {
      */
     public void removeExternalUserId(final Context context) {
         SharedPreferencesManager.getDefaultInstance(context).removeExternalUserId();
+    }
+
+    public void getExternalUserId(final Context context,
+                                  final OnExternalUserIdReadListener onExternalUserIdReadListener) {
+        new AsyncTaskExecutor<Void, String>() {
+            @Override
+            protected String doInBackground(Void... voids) {
+                return SharedPreferencesManager.getDefaultInstance(context).getExternalUserId();
+            }
+
+            @Override
+            protected void onPostExecute(String externalUserId) {
+                onExternalUserIdReadListener.onExternalUserIdRead(
+                        TextUtils.isEmpty(externalUserId) ? null : externalUserId);
+            }
+        }.execute();
     }
 
     /**

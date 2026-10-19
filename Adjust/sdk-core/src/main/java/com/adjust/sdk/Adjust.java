@@ -1,6 +1,7 @@
 package com.adjust.sdk;
 
 import android.content.Context;
+import android.text.TextUtils;
 
 import java.util.Map;
 
@@ -248,6 +249,10 @@ public class Adjust {
      * @param externalUserId External user ID
      */
     public static void setExternalUserId(final Context context, final String externalUserId) {
+        if (TextUtils.isEmpty(externalUserId)) {
+            AdjustFactory.getLogger().error("External user ID can't be null or empty");
+            return;
+        }
         AdjustInstance adjustInstance = Adjust.getDefaultInstance();
         adjustInstance.setExternalUserId(extractApplicationContext(context), externalUserId);
     }
@@ -260,6 +265,22 @@ public class Adjust {
     public static void removeExternalUserId(final Context context) {
         AdjustInstance adjustInstance = Adjust.getDefaultInstance();
         adjustInstance.removeExternalUserId(extractApplicationContext(context));
+    }
+
+    /**
+     * Called to get external user ID.
+     *
+     * @param context Application context
+     * @param onExternalUserIdReadListener Callback to get triggered once external user ID is obtained
+     */
+    public static void getExternalUserId(final Context context,
+                                         final OnExternalUserIdReadListener onExternalUserIdReadListener) {
+        if (onExternalUserIdReadListener == null) {
+            AdjustFactory.getLogger().error("Callback for getting external user ID can't be null");
+            return;
+        }
+        AdjustInstance adjustInstance = Adjust.getDefaultInstance();
+        adjustInstance.getExternalUserId(extractApplicationContext(context), onExternalUserIdReadListener);
     }
 
     /**
