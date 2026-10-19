@@ -249,7 +249,12 @@ public class Adjust {
      * @param externalUserId External user ID
      */
     public static void setExternalUserId(final Context context, final String externalUserId) {
-        if (TextUtils.isEmpty(externalUserId)) {
+        if (context ==null) {
+            AdjustFactory.getLogger().error("Context can't be null");
+            return;
+        }
+
+        if (externalUserId == null || TextUtils.isEmpty(externalUserId)) {
             AdjustFactory.getLogger().error("External user ID can't be null or empty");
             return;
         }
@@ -275,6 +280,11 @@ public class Adjust {
      */
     public static void getExternalUserId(final Context context,
                                          final OnExternalUserIdReadListener onExternalUserIdReadListener) {
+        if (context == null) {
+            AdjustFactory.getLogger().error("Context for getting external user ID can't be null");
+            return;
+        }
+
         if (onExternalUserIdReadListener == null) {
             AdjustFactory.getLogger().error("Callback for getting external user ID can't be null");
             return;
