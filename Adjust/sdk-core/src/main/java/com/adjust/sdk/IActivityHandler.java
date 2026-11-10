@@ -67,6 +67,10 @@ public interface IActivityHandler {
 
     void setPushToken(String token, boolean preSaved);
 
+    void setExternalUserId(String externalUserId);
+
+    void removeExternalUserId();
+
     void gdprForgetMe();
 
     void trackThirdPartySharing(AdjustThirdPartySharing adjustThirdPartySharing);

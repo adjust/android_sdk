@@ -281,7 +281,9 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -384,7 +386,9 @@ public class PackageBuilder {
         PackageBuilder.addLong(parameters, "event_count", activityStateCopy.eventCount);
         PackageBuilder.addString(parameters, "event_token", event.eventToken);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -469,7 +473,9 @@ public class PackageBuilder {
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -557,7 +563,9 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -662,7 +670,9 @@ public class PackageBuilder {
         PackageBuilder.addLong(parameters, "ui_mode", deviceInfo.uiMode);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -734,7 +744,9 @@ public class PackageBuilder {
         PackageBuilder.addLong(parameters, "ui_mode", deviceInfo.uiMode);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -818,7 +830,9 @@ public class PackageBuilder {
         PackageBuilder.addLong(parameters, "ui_mode", deviceInfo.uiMode);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -894,7 +908,9 @@ public class PackageBuilder {
         PackageBuilder.addLong(parameters, "ui_mode", deviceInfo.uiMode);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -976,7 +992,9 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -1080,7 +1098,9 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -1181,7 +1201,9 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);
@@ -1277,7 +1299,9 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
-        String externalUserId = SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         if (externalUserId != null) {
             PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
             PackageBuilder.addString(parameters, "external_user_id", externalUserId);

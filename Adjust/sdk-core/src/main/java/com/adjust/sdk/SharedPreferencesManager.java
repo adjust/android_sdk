@@ -367,10 +367,13 @@ public class SharedPreferencesManager {
         return getString(PREFS_KEY_EXTERNAL_USER_ID);
     }
 
-    public synchronized void removeExternalUserId() {
-        if (sharedPreferences != null && sharedPreferences.contains(PREFS_KEY_EXTERNAL_USER_ID)) {
-            saveString(PREFS_KEY_EXTERNAL_USER_ID, "");
+    public synchronized boolean removeExternalUserId() {
+        if (sharedPreferences == null || !sharedPreferences.contains(PREFS_KEY_EXTERNAL_USER_ID)) {
+            return false;
         }
+
+        saveString(PREFS_KEY_EXTERNAL_USER_ID, "");
+        return true;
     }
 
     /**

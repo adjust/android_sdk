@@ -467,6 +467,9 @@ public class AdjustInstance {
      */
     public void setExternalUserId(final Context context, final String externalUserId) {
         SharedPreferencesManager.getDefaultInstance(context).setExternalUserId(externalUserId);
+        if (activityHandler != null) {
+            activityHandler.setExternalUserId(externalUserId);
+        }
     }
 
     /**
@@ -475,7 +478,11 @@ public class AdjustInstance {
      * @param context Application context
      */
     public void removeExternalUserId(final Context context) {
-        SharedPreferencesManager.getDefaultInstance(context).removeExternalUserId();
+        boolean wasExternalUserIdSet =
+                SharedPreferencesManager.getDefaultInstance(context).removeExternalUserId();
+        if (wasExternalUserIdSet && activityHandler != null) {
+            activityHandler.removeExternalUserId();
+        }
     }
 
     public void getExternalUserId(final Context context,

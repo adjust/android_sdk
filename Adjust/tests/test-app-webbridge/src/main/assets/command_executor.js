@@ -129,6 +129,8 @@ AdjustCommandExecutor.prototype.executeCommand = function(command, idx) {
         case "removeGlobalCallbackParameters" : this.removeGlobalCallbackParameters(command.params); break;
         case "removeGlobalPartnerParameters"  : this.removeGlobalPartnerParameters(command.params); break;
         case "setPushToken"                   : this.setPushToken(command.params); break;
+        case "setExternalUserId"              : this.setExternalUserId(command.params); break;
+        case "removeExternalUserId"           : this.removeExternalUserId(command.params); break;
         case "openDeeplink"                   : this.openDeeplink(command.params); break;
         case "sendReferrer"                   : this.sendReferrer(command.params); break;
         case "gdprForgetMe"                   : this.gdprForgetMe(command.params); break;
@@ -144,6 +146,7 @@ AdjustCommandExecutor.prototype.executeCommand = function(command, idx) {
         case "playStoreKidsComplianceInDelay" : this.playStoreKidsComplianceInDelay(command.params); break;
         case "externalDeviceIdInDelay"        : this.externalDeviceIdInDelay(command.params); break;
         case "sdkVersionGetter"               : this.sdkVersionGetter(command.params); break;
+        case "externalUserIdGetter"           : this.externalUserIdGetter(command.params); break;
         case "googleAdIdGetter"               : this.googleAdIdGetter(command.params); break;
         case "amazonAdIdGetter"               : this.amazonAdIdGetter(command.params); break;
         case "tpsSettingsGetter"              : this.tpsSettingsGetter(command.params); break;
@@ -772,6 +775,15 @@ AdjustCommandExecutor.prototype.setPushToken = function(params) {
     Adjust.setPushToken(token);
 };
 
+AdjustCommandExecutor.prototype.setExternalUserId = function(params) {
+    var externalUserId = getFirstParameterValue(params, 'externalUserId');
+    Adjust.setExternalUserId(externalUserId);
+};
+
+AdjustCommandExecutor.prototype.removeExternalUserId = function(params) {
+    Adjust.removeExternalUserId();
+};
+
 AdjustCommandExecutor.prototype.sendReferrer = function(params) {
     var referrer = getFirstParameterValue(params, 'referrer');
     Adjust.setReferrer(referrer);
@@ -806,6 +818,17 @@ AdjustCommandExecutor.prototype.sdkVersionGetter = function(params) {
 
     Adjust.getSdkVersion(function(sdkVersion) {
         TestLibrary.addInfoToSend("sdk_version", sdkVersion);
+        TestLibrary.addInfoToSend("test_callback_id", testCallbackId);
+        TestLibrary.sendInfoToServer(basePath);
+    });
+};
+
+AdjustCommandExecutor.prototype.externalUserIdGetter = function(params) {
+    var testCallbackId = getFirstParameterValue(params, 'testCallbackId');
+    var basePath = this.basePath;
+
+    Adjust.getExternalUserId(function(externalUserId) {
+        TestLibrary.addInfoToSend("external_user_id", externalUserId);
         TestLibrary.addInfoToSend("test_callback_id", testCallbackId);
         TestLibrary.sendInfoToServer(basePath);
     });

@@ -204,6 +204,26 @@ var Adjust = {
         this._callBridge('setReferrer', [referrer]);
     },
 
+    setExternalUserId: function(externalUserId) {
+        if (typeof externalUserId !== 'string' || externalUserId.length === 0) {
+            console.log('[Adjust]: External user ID must be a non-empty string');
+            return;
+        }
+        this._callBridge('setExternalUserId', [externalUserId]);
+    },
+
+    removeExternalUserId: function() {
+        this._callBridge('removeExternalUserId');
+    },
+
+    getExternalUserId: function(callback) {
+        if (AdjustBridge) {
+            const callbackId = window.randomCallbackIdWithPrefix("adjust_getExternalUserId");
+            this._handleGetterCallback(callback, callbackId);
+            this._callBridge('getExternalUserId', [callbackId]);
+        }
+    },
+
     switchToOfflineMode: function() {
         this._callBridge('switchToOfflineMode');
     },

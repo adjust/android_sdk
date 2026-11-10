@@ -177,6 +177,7 @@ public class ActivityHandler
         Boolean foregroundOrElseBackground;
         long sdkInitAt;
         long sdkStartedAt;
+        String externalUserId;
 
         public boolean isEnabled() {
             return enabled;
@@ -257,6 +258,8 @@ public class ActivityHandler
 
         executor = new SingleThreadCachedScheduler("ActivityHandler");
         internalState = new InternalState();
+        internalState.externalUserId =
+                SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         internalState.sdkInitAt = System.currentTimeMillis();
 
         // enabled by default
@@ -1185,7 +1188,6 @@ public class ActivityHandler
     }
 
     void initI() {
-        internalState.sdkStartedAt = System.currentTimeMillis();
         SESSION_INTERVAL = AdjustFactory.getSessionInterval();
         SUBSESSION_INTERVAL = AdjustFactory.getSubsessionInterval();
         // get timer values

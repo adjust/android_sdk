@@ -268,6 +268,10 @@ public class Adjust {
      * @param context Application context
      */
     public static void removeExternalUserId(final Context context) {
+        if (context == null) {
+            AdjustFactory.getLogger().error("Context can't be null");
+            return;
+        }
         AdjustInstance adjustInstance = Adjust.getDefaultInstance();
         adjustInstance.removeExternalUserId(extractApplicationContext(context));
     }
