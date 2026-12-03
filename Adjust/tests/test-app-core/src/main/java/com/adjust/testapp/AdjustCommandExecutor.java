@@ -1176,7 +1176,11 @@ public class AdjustCommandExecutor {
         String testCallbackId = command.getFirstParameterValue("testCallbackId");
 
         Adjust.getExternalUserId(context, externalUserId -> {
-            MainActivity.testLibrary.addInfoToSend("external_user_id", externalUserId);
+            if (externalUserId != null) {
+                MainActivity.testLibrary.addInfoToSend("external_user_id", externalUserId);
+            } else {
+                MainActivity.testLibrary.addInfoToSend("external_user_id", "null");
+            }
             MainActivity.testLibrary.addInfoToSend("test_callback_id", testCallbackId);
             MainActivity.testLibrary.sendInfoToServer(basePath);
         });
