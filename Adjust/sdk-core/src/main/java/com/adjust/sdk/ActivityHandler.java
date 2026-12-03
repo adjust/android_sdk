@@ -1202,6 +1202,7 @@ public class ActivityHandler
     }
 
     void initI() {
+        internalState.sdkStartedAt = System.currentTimeMillis();
         SESSION_INTERVAL = AdjustFactory.getSessionInterval();
         SUBSESSION_INTERVAL = AdjustFactory.getSubsessionInterval();
         // get timer values
