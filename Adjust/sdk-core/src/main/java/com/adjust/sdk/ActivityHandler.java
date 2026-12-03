@@ -866,6 +866,20 @@ public class ActivityHandler
     }
 
     @Override
+    public void setExternalUserId(final String externalUserId) {
+        executor.submit(() -> firstSessionDelayManager.apiActionI(
+                "set external user ID",
+                () -> internalState.externalUserId = externalUserId));
+    }
+
+    @Override
+    public void removeExternalUserId() {
+        executor.submit(() -> firstSessionDelayManager.apiActionI(
+                "remove external user ID",
+                () -> internalState.externalUserId = ""));
+    }
+
+    @Override
     public void gdprForgetMe() {
         executor.submit(() -> firstSessionDelayManager.apiActionI(
                 "GDPR forget device",
