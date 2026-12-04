@@ -828,7 +828,11 @@ AdjustCommandExecutor.prototype.externalUserIdGetter = function(params) {
     var basePath = this.basePath;
 
     Adjust.getExternalUserId(function(externalUserId) {
-        TestLibrary.addInfoToSend("external_user_id", externalUserId);
+        if (externalUserId != null) {
+            TestLibrary.addInfoToSend("external_user_id", externalUserId);
+        } else {
+            TestLibrary.addInfoToSend("external_user_id", "null");
+        }
         TestLibrary.addInfoToSend("test_callback_id", testCallbackId);
         TestLibrary.sendInfoToServer(basePath);
     });
