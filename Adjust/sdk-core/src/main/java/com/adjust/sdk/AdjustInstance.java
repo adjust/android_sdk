@@ -517,6 +517,12 @@ public class AdjustInstance {
         }
     }
 
+    /**
+     * Called to get external user ID.
+     *
+     * @param context                      Application context
+     * @param onExternalUserIdReadListener Callback to get triggered once external user ID is obtained
+     */
     public void getExternalUserId(final Context context,
                                   final OnExternalUserIdReadListener onExternalUserIdReadListener) {
         new AsyncTaskExecutor<Void, String>() {

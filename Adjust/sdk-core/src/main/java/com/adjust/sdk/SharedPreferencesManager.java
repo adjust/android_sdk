@@ -32,6 +32,9 @@ public class SharedPreferencesManager {
      */
     private static final String PREFS_KEY_PUSH_TOKEN = "push_token";
 
+    /**
+     * Key name for external user ID.
+     */
     private static final String PREFS_KEY_EXTERNAL_USER_ID = "external_user_id";
 
     /**
@@ -355,6 +358,11 @@ public class SharedPreferencesManager {
         remove(PREFS_KEY_PUSH_TOKEN);
     }
 
+    /**
+     * Save external user ID to shared preferences. Empty values are ignored.
+     *
+     * @param externalUserId External user ID
+     */
     public synchronized void setExternalUserId(final String externalUserId) {
         if (TextUtils.isEmpty(externalUserId)) {
             return;
@@ -363,6 +371,11 @@ public class SharedPreferencesManager {
         saveString(PREFS_KEY_EXTERNAL_USER_ID, externalUserId);
     }
 
+    /**
+     * Get external user ID from shared preferences.
+     *
+     * @return External user ID, empty when removed, null when never set or not readable
+     */
     public synchronized String getExternalUserId() {
         return getString(PREFS_KEY_EXTERNAL_USER_ID);
     }
@@ -375,6 +388,12 @@ public class SharedPreferencesManager {
         return sharedPreferences != null && !sharedPreferences.contains(PREFS_KEY_EXTERNAL_USER_ID);
     }
 
+    /**
+     * Mark external user ID as removed in shared preferences by storing an empty value.
+     *
+     * @return true when an external user ID was stored, false when it was never set or
+     * shared preferences can't be read
+     */
     public synchronized boolean removeExternalUserId() {
         if (sharedPreferences == null || !sharedPreferences.contains(PREFS_KEY_EXTERNAL_USER_ID)) {
             return false;

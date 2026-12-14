@@ -267,6 +267,7 @@ public class Adjust {
             AdjustFactory.getLogger().error("Context can't be null");
             return;
         }
+
         AdjustInstance adjustInstance = Adjust.getDefaultInstance();
         adjustInstance.removeExternalUserId(extractApplicationContext(context));
     }
@@ -288,6 +289,7 @@ public class Adjust {
             AdjustFactory.getLogger().error("Callback for getting external user ID can't be null");
             return;
         }
+
         AdjustInstance adjustInstance = Adjust.getDefaultInstance();
         adjustInstance.getExternalUserId(extractApplicationContext(context), onExternalUserIdReadListener);
     }
