@@ -865,18 +865,17 @@ public class ActivityHandler
         ));
     }
 
+    // External user ID changes are already stored when they get here. They are not held by
+    // first session delay: they apply right away, so that every package built when the delay
+    // ends carries the external user ID set last. After that, they apply in call order.
     @Override
     public void setExternalUserId(final String externalUserId) {
-        executor.submit(() -> firstSessionDelayManager.apiActionI(
-                "set external user ID",
-                () -> internalState.externalUserId = externalUserId));
+        executor.submit(() -> internalState.externalUserId = externalUserId);
     }
 
     @Override
     public void removeExternalUserId() {
-        executor.submit(() -> firstSessionDelayManager.apiActionI(
-                "remove external user ID",
-                () -> internalState.externalUserId = ""));
+        executor.submit(() -> internalState.externalUserId = "");
     }
 
     @Override
