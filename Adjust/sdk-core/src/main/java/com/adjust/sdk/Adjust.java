@@ -1,7 +1,6 @@
 package com.adjust.sdk;
 
 import android.content.Context;
-import android.text.TextUtils;
 
 import java.util.Map;
 
@@ -254,10 +253,6 @@ public class Adjust {
             return;
         }
 
-        if (externalUserId == null || TextUtils.isEmpty(externalUserId)) {
-            AdjustFactory.getLogger().error("External user ID can't be null or empty");
-            return;
-        }
         AdjustInstance adjustInstance = Adjust.getDefaultInstance();
         adjustInstance.setExternalUserId(externalUserId, extractApplicationContext(context));
     }

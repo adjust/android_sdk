@@ -367,6 +367,14 @@ public class SharedPreferencesManager {
         return getString(PREFS_KEY_EXTERNAL_USER_ID);
     }
 
+    /**
+     * @return true when shared preferences can be read and hold no external user ID, which
+     * {@link #getExternalUserId()} can't tell from preferences that can't be read
+     */
+    synchronized boolean isExternalUserIdNeverSet() {
+        return sharedPreferences != null && !sharedPreferences.contains(PREFS_KEY_EXTERNAL_USER_ID);
+    }
+
     public synchronized boolean removeExternalUserId() {
         if (sharedPreferences == null || !sharedPreferences.contains(PREFS_KEY_EXTERNAL_USER_ID)) {
             return false;

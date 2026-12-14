@@ -49,6 +49,12 @@ public class AdjustInstance {
 
     private PreLaunchActions preLaunchActions = new PreLaunchActions();
 
+    /**
+     * Orders changes of the stored external user ID, passing those changes to the activity
+     * handler, and creating the activity handler, which reads the stored value.
+     */
+    private final Object externalUserIdLock = new Object();
+
     private OnDeeplinkResolvedListener cachedDeeplinkResolutionCallback;
 
     private final ArrayList<OnAdidReadListener> cachedAdidReadCallbacks = new ArrayList<>();
@@ -114,7 +120,12 @@ public class AdjustInstance {
         adjustConfig.cachedAttributionReadTimeoutCallbacks = cachedAttributionReadTimeoutCallbacks;
         adjustConfig.cachedThirdPartySharingTimeoutCallbacks = cachedThirdPartySharingTimeoutCallbacks;
 
-        activityHandler = AdjustFactory.getActivityHandler(adjustConfig);
+        // the activity handler reads the stored external user ID when it is created: create and
+        // publish it under the same lock as external user ID changes, so that a concurrent
+        // change is either read by it or passed to it
+        synchronized (externalUserIdLock) {
+            activityHandler = AdjustFactory.getActivityHandler(adjustConfig);
+        }
         setSendingReferrersAsNotSent(adjustConfig.context);
     }
 
@@ -466,9 +477,20 @@ public class AdjustInstance {
      * @param context        Application context
      */
     public void setExternalUserId(final String externalUserId, final Context context) {
-        SharedPreferencesManager.getDefaultInstance(context).setExternalUserId(externalUserId);
-        if (activityHandler != null) {
-            activityHandler.setExternalUserId(externalUserId);
+        // checked here rather than in Adjust, so that a direct call can't apply an ID that
+        // storage rejects
+        if (TextUtils.isEmpty(externalUserId)) {
+            AdjustFactory.getLogger().error("External user ID can't be null or empty");
+            return;
+        }
+
+        // store and pass on in one step, so that concurrent changes reach the activity handler
+        // in the order they were stored
+        synchronized (externalUserIdLock) {
+            SharedPreferencesManager.getDefaultInstance(context).setExternalUserId(externalUserId);
+            if (activityHandler != null) {
+                activityHandler.setExternalUserId(externalUserId);
+            }
         }
     }
 
@@ -478,10 +500,20 @@ public class AdjustInstance {
      * @param context Application context
      */
     public void removeExternalUserId(final Context context) {
-        boolean wasExternalUserIdSet =
-                SharedPreferencesManager.getDefaultInstance(context).removeExternalUserId();
-        if (wasExternalUserIdSet && activityHandler != null) {
-            activityHandler.removeExternalUserId();
+        // store and pass on in one step, as in setExternalUserId
+        synchronized (externalUserIdLock) {
+            SharedPreferencesManager sharedPreferencesManager =
+                    SharedPreferencesManager.getDefaultInstance(context);
+            if (!sharedPreferencesManager.removeExternalUserId()) {
+                // false also when shared preferences can't be read, which is logged already
+                if (sharedPreferencesManager.isExternalUserIdNeverSet()) {
+                    AdjustFactory.getLogger().warn("External user ID was never set");
+                }
+                return;
+            }
+            if (activityHandler != null) {
+                activityHandler.removeExternalUserId();
+            }
         }
     }
 
