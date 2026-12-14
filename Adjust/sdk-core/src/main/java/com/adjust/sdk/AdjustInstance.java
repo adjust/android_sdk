@@ -462,10 +462,10 @@ public class AdjustInstance {
     /**
      * Called to set external user ID.
      *
-     * @param context Application context
      * @param externalUserId External user ID
+     * @param context        Application context
      */
-    public void setExternalUserId(final Context context, final String externalUserId) {
+    public void setExternalUserId(final String externalUserId, final Context context) {
         SharedPreferencesManager.getDefaultInstance(context).setExternalUserId(externalUserId);
         if (activityHandler != null) {
             activityHandler.setExternalUserId(externalUserId);

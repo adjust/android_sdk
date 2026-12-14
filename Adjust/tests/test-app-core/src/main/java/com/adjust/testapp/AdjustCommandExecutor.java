@@ -779,7 +779,7 @@ public class AdjustCommandExecutor {
 
     private void setExternalUserId() {
         String externalUserId = command.getFirstParameterValue("externalUserId");
-        Adjust.setExternalUserId(context, externalUserId);
+        Adjust.setExternalUserId(externalUserId, context);
     }
 
     private void removeExternalUserId() {

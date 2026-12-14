@@ -735,7 +735,7 @@ public class AdjustBridgeInstance {
         if (!isInitialized()) {
             return;
         }
-        Adjust.setExternalUserId(application.getApplicationContext(), externalUserId);
+        Adjust.setExternalUserId(externalUserId, application.getApplicationContext());
     }
 
     @JavascriptInterface

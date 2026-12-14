@@ -245,11 +245,11 @@ public class Adjust {
     /**
      * Called to set external user ID.
      *
-     * @param context Application context
      * @param externalUserId External user ID
+     * @param context        Application context
      */
-    public static void setExternalUserId(final Context context, final String externalUserId) {
-        if (context ==null) {
+    public static void setExternalUserId(final String externalUserId, final Context context) {
+        if (context == null) {
             AdjustFactory.getLogger().error("Context can't be null");
             return;
         }
@@ -259,7 +259,7 @@ public class Adjust {
             return;
         }
         AdjustInstance adjustInstance = Adjust.getDefaultInstance();
-        adjustInstance.setExternalUserId(extractApplicationContext(context), externalUserId);
+        adjustInstance.setExternalUserId(externalUserId, extractApplicationContext(context));
     }
 
     /**
