@@ -284,10 +284,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -389,10 +386,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addString(parameters, "language", deviceInfo.language);
@@ -476,10 +470,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "push_token", activityStateCopy.pushToken);
         PackageBuilder.addString(parameters, "source", source);
@@ -566,10 +557,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addBoolean(parameters, "google_play_instant", googlePlayInstant);
         PackageBuilder.addBoolean(parameters, "is_click", isClick);
@@ -673,10 +661,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "initiated_by", initiatedBy);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "os_name", deviceInfo.osName);
@@ -747,10 +732,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "os_name", deviceInfo.osName);
         PackageBuilder.addString(parameters, "os_version", deviceInfo.osVersion);
@@ -833,10 +815,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "os_name", deviceInfo.osName);
         PackageBuilder.addString(parameters, "os_version", deviceInfo.osVersion);
@@ -911,10 +890,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "os_name", deviceInfo.osName);
         PackageBuilder.addString(parameters, "os_version", deviceInfo.osVersion);
@@ -995,10 +971,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -1101,10 +1074,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -1204,10 +1174,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -1302,10 +1269,7 @@ public class PackageBuilder {
         String externalUserId = internalState != null
                 ? internalState.externalUserId
                 : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
-        if (externalUserId != null) {
-            PackageBuilder.addBoolean(parameters, "external_user_logged_in", !TextUtils.isEmpty(externalUserId));
-            PackageBuilder.addString(parameters, "external_user_id", externalUserId);
-        }
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -1409,6 +1373,25 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "originating_package_name", deviceInfo.originatingPackageName);
         PackageBuilder.addBoolean(parameters, "is_system_app", deviceInfo.isSystemApp);
         PackageBuilder.addBoolean(parameters, "is_updated_system_app", deviceInfo.isUpdatedSystemApp);
+    }
+
+    /**
+     * Adds the external user ID state: nothing when never set (null), logged out when removed
+     * (empty), otherwise logged in with the ID encoded with the app token of this package.
+     * The encoded value is stored with the package, so sends and retries use the same value.
+     */
+    private void addExternalUserId(final Map<String, String> parameters,
+                                   final String externalUserId) {
+        if (externalUserId == null) {
+            return;
+        }
+
+        boolean isLoggedIn = !TextUtils.isEmpty(externalUserId);
+        PackageBuilder.addBoolean(parameters, "external_user_logged_in", isLoggedIn);
+        if (isLoggedIn) {
+            PackageBuilder.addString(parameters, "external_user_id",
+                    Util.obfuscateExternalUserId(externalUserId, adjustConfig.appToken));
+        }
     }
 
     public static void addString(Map<String, String> parameters, String key, String value) {

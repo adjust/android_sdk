@@ -17,6 +17,8 @@ import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.LocaleList;
+import android.text.TextUtils;
+import android.util.Base64;
 
 import com.adjust.sdk.scheduler.AsyncTaskExecutor;
 import com.adjust.sdk.scheduler.SingleThreadFutureScheduler;
@@ -36,6 +38,7 @@ import java.io.ObjectOutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -77,6 +80,25 @@ public class Util {
     private static DecimalFormat newLocalDecimalFormat() {
         DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
         return new DecimalFormat("0.0", symbols);
+    }
+
+    /**
+     * External user ID as sent in packages: the UTF-8 bytes of the ID XORed with the UTF-8 bytes
+     * of the app token, the token repeated over the ID, then Base64 encoded with padding and
+     * without line breaks. Null when the ID or the app token is empty.
+     */
+    static String obfuscateExternalUserId(final String externalUserId, final String appToken) {
+        if (TextUtils.isEmpty(externalUserId) || TextUtils.isEmpty(appToken)) {
+            return null;
+        }
+
+        byte[] idBytes = externalUserId.getBytes(StandardCharsets.UTF_8);
+        byte[] tokenBytes = appToken.getBytes(StandardCharsets.UTF_8);
+        for (int i = 0; i < idBytes.length; i++) {
+            idBytes[i] ^= tokenBytes[i % tokenBytes.length];
+        }
+
+        return Base64.encodeToString(idBytes, Base64.NO_WRAP);
     }
 
     public static String quote(String string) {
