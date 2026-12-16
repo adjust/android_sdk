@@ -120,7 +120,7 @@ public class AdjustInstance {
         adjustConfig.cachedAttributionReadTimeoutCallbacks = cachedAttributionReadTimeoutCallbacks;
         adjustConfig.cachedThirdPartySharingTimeoutCallbacks = cachedThirdPartySharingTimeoutCallbacks;
 
-        // the activity handler reads the stored external user ID when it is created: create and
+        // the activity handler reads the stored external user ID after it is created: create and
         // publish it under the same lock as external user ID changes, so that a concurrent
         // change is either read by it or passed to it
         synchronized (externalUserIdLock) {
@@ -487,6 +487,9 @@ public class AdjustInstance {
         // store and pass on in one step, so that concurrent changes reach the activity handler
         // in the order they were stored
         synchronized (externalUserIdLock) {
+            if (activityHandler != null) {
+                activityHandler.readExternalUserId();
+            }
             SharedPreferencesManager.getDefaultInstance(context).setExternalUserId(externalUserId);
             if (activityHandler != null) {
                 activityHandler.setExternalUserId(externalUserId);
@@ -502,6 +505,9 @@ public class AdjustInstance {
     public void removeExternalUserId(final Context context) {
         // store and pass on in one step, as in setExternalUserId
         synchronized (externalUserIdLock) {
+            if (activityHandler != null) {
+                activityHandler.readExternalUserId();
+            }
             SharedPreferencesManager sharedPreferencesManager =
                     SharedPreferencesManager.getDefaultInstance(context);
             if (!sharedPreferencesManager.removeExternalUserId()) {

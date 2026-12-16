@@ -105,6 +105,7 @@ public class ActivityHandler
     private final ArrayList<AdjustTimeoutCallback> cachedThirdPartySharingTimeoutCallbacks = new ArrayList<>();
     private Boolean cachedLastMeasurementConsentTrack;
     private FirstSessionDelayManager firstSessionDelayManager;
+    private boolean isExternalUserIdRead;
     private @NonNull EventMetadata eventMetadata = new EventMetadata();
 
     @Override
@@ -258,8 +259,6 @@ public class ActivityHandler
 
         executor = new SingleThreadCachedScheduler("ActivityHandler");
         internalState = new InternalState();
-        internalState.externalUserId =
-                SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
         internalState.sdkInitAt = System.currentTimeMillis();
 
         // enabled by default
@@ -278,6 +277,7 @@ public class ActivityHandler
 
         executor.submit(() -> {
             // has to be read in the background
+            readExternalUserId();
             readAttributionI(adjustConfig.context);
             readThirdPartySharingResultI(adjustConfig.context);
             readActivityStateI(adjustConfig.context);
@@ -876,6 +876,18 @@ public class ActivityHandler
     @Override
     public void removeExternalUserId() {
         executor.submit(() -> internalState.externalUserId = "");
+    }
+
+    // reads the stored external user ID only once
+    // runs in the background at SDK start, or earlier if the app changes the ID first
+    @Override
+    public synchronized void readExternalUserId() {
+        if (isExternalUserIdRead) {
+            return;
+        }
+        internalState.externalUserId =
+                SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        isExternalUserIdRead = true;
     }
 
     @Override

@@ -71,6 +71,8 @@ public interface IActivityHandler {
 
     void removeExternalUserId();
 
+    void readExternalUserId();
+
     void gdprForgetMe();
 
     void trackThirdPartySharing(AdjustThirdPartySharing adjustThirdPartySharing);
