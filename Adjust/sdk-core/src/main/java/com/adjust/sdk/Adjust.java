@@ -31,7 +31,7 @@ public class Adjust {
      */
     public static synchronized AdjustInstance getDefaultInstance() {
         @SuppressWarnings("unused")
-        String VERSION = "!SDK-VERSION-STRING!:com.adjust.sdk:adjust-android:5.8.1";
+        String VERSION = "!SDK-VERSION-STRING!:com.adjust.sdk:adjust-android:5.9.0";
 
         if (defaultInstance == null) {
             defaultInstance = new AdjustInstance();
@@ -239,6 +239,59 @@ public class Adjust {
     public static void setPushToken(final String token, final Context context) {
         AdjustInstance adjustInstance = Adjust.getDefaultInstance();
         adjustInstance.setPushToken(token, extractApplicationContext(context));
+    }
+
+    /**
+     * Called to set external user ID.
+     *
+     * @param externalUserId External user ID
+     * @param context        Application context
+     */
+    public static void setExternalUserId(final String externalUserId, final Context context) {
+        if (context == null) {
+            AdjustFactory.getLogger().error("Context can't be null");
+            return;
+        }
+
+        AdjustInstance adjustInstance = Adjust.getDefaultInstance();
+        adjustInstance.setExternalUserId(externalUserId, extractApplicationContext(context));
+    }
+
+    /**
+     * Called to remove external user ID.
+     *
+     * @param context Application context
+     */
+    public static void removeExternalUserId(final Context context) {
+        if (context == null) {
+            AdjustFactory.getLogger().error("Context can't be null");
+            return;
+        }
+
+        AdjustInstance adjustInstance = Adjust.getDefaultInstance();
+        adjustInstance.removeExternalUserId(extractApplicationContext(context));
+    }
+
+    /**
+     * Called to get external user ID.
+     *
+     * @param context Application context
+     * @param onExternalUserIdReadListener Callback to get triggered once external user ID is obtained
+     */
+    public static void getExternalUserId(final Context context,
+                                         final OnExternalUserIdReadListener onExternalUserIdReadListener) {
+        if (context == null) {
+            AdjustFactory.getLogger().error("Context for getting external user ID can't be null");
+            return;
+        }
+
+        if (onExternalUserIdReadListener == null) {
+            AdjustFactory.getLogger().error("Callback for getting external user ID can't be null");
+            return;
+        }
+
+        AdjustInstance adjustInstance = Adjust.getDefaultInstance();
+        adjustInstance.getExternalUserId(extractApplicationContext(context), onExternalUserIdReadListener);
     }
 
     /**

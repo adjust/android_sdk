@@ -87,6 +87,8 @@ public class AdjustCommandExecutor {
                 case "removeGlobalCallbackParameters": removeGlobalCallbackParameters(); break;
                 case "removeGlobalPartnerParameters": removeGlobalPartnerParameters(); break;
                 case "setPushToken": setPushToken(); break;
+                case "setExternalUserId": setExternalUserId(); break;
+                case "removeExternalUserId": removeExternalUserId(); break;
                 // case "teardown": teardown(); break;
                 case "openDeeplink": openDeeplink(); break;
                 case "sendReferrer": sendReferrer(); break;
@@ -108,6 +110,7 @@ public class AdjustCommandExecutor {
                 case "playStoreKidsComplianceInDelay" : playStoreKidsComplianceInDelay(); break;
                 case "externalDeviceIdInDelay" : externalDeviceIdInDelay(); break;
                 case "sdkVersionGetter" : sdkVersionGetter(); break;
+                case "externalUserIdGetter" : externalUserIdGetter(); break;
                 case "googleAdIdGetter" : googleAdIdGetter(); break;
                 case "amazonAdIdGetter" : amazonAdIdGetter(); break;
                 case "tpsSettingsGetter" : tpsSettingsGetter(); break;
@@ -773,6 +776,15 @@ public class AdjustCommandExecutor {
 
         Adjust.setPushToken(token, context);
     }
+
+    private void setExternalUserId() {
+        String externalUserId = command.getFirstParameterValue("externalUserId");
+        Adjust.setExternalUserId(externalUserId, context);
+    }
+
+    private void removeExternalUserId() {
+        Adjust.removeExternalUserId(context);
+    }
 /*
     private void teardown() throws NullPointerException {
         String deleteStateString = command.getFirstParameterValue("deleteState");
@@ -1155,6 +1167,20 @@ public class AdjustCommandExecutor {
 
         Adjust.getSdkVersion(sdkVersion -> {
             MainActivity.testLibrary.addInfoToSend("sdk_version", sdkVersion);
+            MainActivity.testLibrary.addInfoToSend("test_callback_id", testCallbackId);
+            MainActivity.testLibrary.sendInfoToServer(basePath);
+        });
+    }
+
+    private void externalUserIdGetter() {
+        String testCallbackId = command.getFirstParameterValue("testCallbackId");
+
+        Adjust.getExternalUserId(context, externalUserId -> {
+            if (externalUserId != null) {
+                MainActivity.testLibrary.addInfoToSend("external_user_id", externalUserId);
+            } else {
+                MainActivity.testLibrary.addInfoToSend("external_user_id", "null");
+            }
             MainActivity.testLibrary.addInfoToSend("test_callback_id", testCallbackId);
             MainActivity.testLibrary.sendInfoToServer(basePath);
         });

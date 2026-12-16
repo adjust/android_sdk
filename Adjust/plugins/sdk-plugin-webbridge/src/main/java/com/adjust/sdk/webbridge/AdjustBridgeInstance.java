@@ -26,6 +26,7 @@ import com.adjust.sdk.OnAmazonAdIdReadListener;
 import com.adjust.sdk.OnAttributionChangedListener;
 import com.adjust.sdk.OnAttributionReadListener;
 import com.adjust.sdk.OnDeferredDeeplinkResponseListener;
+import com.adjust.sdk.OnExternalUserIdReadListener;
 import com.adjust.sdk.OnEventTrackingFailedListener;
 import com.adjust.sdk.OnEventTrackingSucceededListener;
 import com.adjust.sdk.OnGoogleAdIdReadListener;
@@ -719,6 +720,59 @@ public class AdjustBridgeInstance {
             return;
         }
         Adjust.setReferrer(referrer, application.getApplicationContext());
+    }
+
+    @JavascriptInterface
+    public void setExternalUserId(String externalUserId) {
+        setExternalUserId(externalUserId, null);
+    }
+
+    @JavascriptInterface
+    public void setExternalUserId(String externalUserId, String bridgeToken) {
+        if (!isBridgeAuthorized(bridgeToken)) {
+            return;
+        }
+        if (!isInitialized()) {
+            return;
+        }
+        Adjust.setExternalUserId(externalUserId, application.getApplicationContext());
+    }
+
+    @JavascriptInterface
+    public void removeExternalUserId() {
+        removeExternalUserId(null);
+    }
+
+    @JavascriptInterface
+    public void removeExternalUserId(String bridgeToken) {
+        if (!isBridgeAuthorized(bridgeToken)) {
+            return;
+        }
+        if (!isInitialized()) {
+            return;
+        }
+        Adjust.removeExternalUserId(application.getApplicationContext());
+    }
+
+    @JavascriptInterface
+    public void getExternalUserId(final String callback) {
+        getExternalUserId(callback, null);
+    }
+
+    @JavascriptInterface
+    public void getExternalUserId(final String callback, String bridgeToken) {
+        if (!isBridgeAuthorized(bridgeToken)) {
+            return;
+        }
+        if (!isInitialized()) {
+            return;
+        }
+        Adjust.getExternalUserId(application.getApplicationContext(), new OnExternalUserIdReadListener() {
+            @Override
+            public void onExternalUserIdRead(String externalUserId) {
+                AdjustBridgeUtil.execSingleValueCallback(webView, callback, externalUserId);
+            }
+        });
     }
 
     @JavascriptInterface

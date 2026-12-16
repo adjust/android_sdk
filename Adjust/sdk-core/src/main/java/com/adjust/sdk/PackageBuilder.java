@@ -269,6 +269,8 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "country", deviceInfo.country);
         PackageBuilder.addString(parameters, "cpu_type", deviceInfo.abi);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "default_tracker", adjustConfig.defaultTracker);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_manufacturer", deviceInfo.deviceManufacturer);
@@ -279,6 +281,10 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -362,6 +368,8 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "country", deviceInfo.country);
         PackageBuilder.addString(parameters, "cpu_type", deviceInfo.abi);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "currency", event.currency);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_manufacturer", deviceInfo.deviceManufacturer);
@@ -375,6 +383,10 @@ public class PackageBuilder {
         PackageBuilder.addLong(parameters, "event_count", activityStateCopy.eventCount);
         PackageBuilder.addString(parameters, "event_token", event.eventToken);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addString(parameters, "language", deviceInfo.language);
@@ -450,9 +462,15 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "app_token", adjustConfig.appToken);
         PackageBuilder.addBoolean(parameters, "attribution_deeplink", true);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "push_token", activityStateCopy.pushToken);
         PackageBuilder.addString(parameters, "source", source);
@@ -524,6 +542,8 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "country", deviceInfo.country);
         PackageBuilder.addString(parameters, "cpu_type", deviceInfo.abi);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "deeplink", deeplink);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_manufacturer", deviceInfo.deviceManufacturer);
@@ -534,6 +554,10 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addBoolean(parameters, "google_play_instant", googlePlayInstant);
         PackageBuilder.addBoolean(parameters, "is_click", isClick);
@@ -626,12 +650,18 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "app_version", deviceInfo.appVersion);
         PackageBuilder.addBoolean(parameters, "attribution_deeplink", true);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_name", deviceInfo.deviceName);
         PackageBuilder.addString(parameters, "device_type", deviceInfo.deviceType);
         PackageBuilder.addLong(parameters, "ui_mode", deviceInfo.uiMode);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "initiated_by", initiatedBy);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "os_name", deviceInfo.osName);
@@ -691,12 +721,18 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "app_version", deviceInfo.appVersion);
         PackageBuilder.addBoolean(parameters, "attribution_deeplink", true);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_name", deviceInfo.deviceName);
         PackageBuilder.addString(parameters, "device_type", deviceInfo.deviceType);
         PackageBuilder.addLong(parameters, "ui_mode", deviceInfo.uiMode);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "os_name", deviceInfo.osName);
         PackageBuilder.addString(parameters, "os_version", deviceInfo.osVersion);
@@ -769,11 +805,17 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "app_version", deviceInfo.appVersion);
         PackageBuilder.addBoolean(parameters, "attribution_deeplink", true);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "device_name", deviceInfo.deviceName);
         PackageBuilder.addString(parameters, "device_type", deviceInfo.deviceType);
         PackageBuilder.addLong(parameters, "ui_mode", deviceInfo.uiMode);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "os_name", deviceInfo.osName);
         PackageBuilder.addString(parameters, "os_version", deviceInfo.osVersion);
@@ -838,11 +880,17 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "app_version", deviceInfo.appVersion);
         PackageBuilder.addBoolean(parameters, "attribution_deeplink", true);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "device_name", deviceInfo.deviceName);
         PackageBuilder.addString(parameters, "device_type", deviceInfo.deviceType);
         PackageBuilder.addLong(parameters, "ui_mode", deviceInfo.uiMode);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addBoolean(parameters, "needs_response_details", true);
         PackageBuilder.addString(parameters, "os_name", deviceInfo.osName);
         PackageBuilder.addString(parameters, "os_version", deviceInfo.osVersion);
@@ -908,6 +956,8 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "country", deviceInfo.country);
         PackageBuilder.addString(parameters, "cpu_type", deviceInfo.abi);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "default_tracker", adjustConfig.defaultTracker);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_manufacturer", deviceInfo.deviceManufacturer);
@@ -918,6 +968,10 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -1005,6 +1059,8 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "country", deviceInfo.country);
         PackageBuilder.addString(parameters, "cpu_type", deviceInfo.abi);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "default_tracker", adjustConfig.defaultTracker);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_manufacturer", deviceInfo.deviceManufacturer);
@@ -1015,6 +1071,10 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -1099,6 +1159,8 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "country", deviceInfo.country);
         PackageBuilder.addString(parameters, "cpu_type", deviceInfo.abi);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "default_tracker", adjustConfig.defaultTracker);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_manufacturer", deviceInfo.deviceManufacturer);
@@ -1109,6 +1171,10 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -1188,6 +1254,8 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "country", deviceInfo.country);
         PackageBuilder.addString(parameters, "cpu_type", deviceInfo.abi);
         PackageBuilder.addDateInMilliseconds(parameters, "created_at", createdAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_init_at", internalState.sdkInitAt);
+        PackageBuilder.addDateInMilliseconds(parameters, "sdk_started_at", internalState.sdkStartedAt);
         PackageBuilder.addString(parameters, "default_tracker", adjustConfig.defaultTracker);
         PackageBuilder.addBoolean(parameters, "needs_cost", adjustConfig.isCostDataInAttributionEnabled);
         PackageBuilder.addString(parameters, "device_manufacturer", deviceInfo.deviceManufacturer);
@@ -1198,6 +1266,10 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "display_width", deviceInfo.displayWidth);
         PackageBuilder.addString(parameters, "environment", adjustConfig.environment);
         PackageBuilder.addString(parameters, "external_device_id", adjustConfig.externalDeviceId);
+        String externalUserId = internalState != null
+                ? internalState.externalUserId
+                : SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        addExternalUserId(parameters, externalUserId);
         PackageBuilder.addString(parameters, "fb_id", deviceInfo.fbAttributionId);
         PackageBuilder.addString(parameters, "hardware_name", deviceInfo.hardwareName);
         PackageBuilder.addDateInMilliseconds(parameters, "installed_at", deviceInfo.appInstallTime);
@@ -1301,6 +1373,25 @@ public class PackageBuilder {
         PackageBuilder.addString(parameters, "originating_package_name", deviceInfo.originatingPackageName);
         PackageBuilder.addBoolean(parameters, "is_system_app", deviceInfo.isSystemApp);
         PackageBuilder.addBoolean(parameters, "is_updated_system_app", deviceInfo.isUpdatedSystemApp);
+    }
+
+    /**
+     * Adds the external user ID state: nothing when never set (null), logged out when removed
+     * (empty), otherwise logged in with the ID encoded with the app token of this package.
+     * The encoded value is stored with the package, so sends and retries use the same value.
+     */
+    private void addExternalUserId(final Map<String, String> parameters,
+                                   final String externalUserId) {
+        if (externalUserId == null) {
+            return;
+        }
+
+        boolean isLoggedIn = !TextUtils.isEmpty(externalUserId);
+        PackageBuilder.addBoolean(parameters, "external_user_logged_in", isLoggedIn);
+        if (isLoggedIn) {
+            PackageBuilder.addString(parameters, "external_user_id",
+                    Util.obfuscateExternalUserId(externalUserId, adjustConfig.appToken));
+        }
     }
 
     public static void addString(Map<String, String> parameters, String key, String value) {

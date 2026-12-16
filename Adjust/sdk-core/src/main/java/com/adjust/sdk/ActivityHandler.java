@@ -105,6 +105,7 @@ public class ActivityHandler
     private final ArrayList<AdjustTimeoutCallback> cachedThirdPartySharingTimeoutCallbacks = new ArrayList<>();
     private Boolean cachedLastMeasurementConsentTrack;
     private FirstSessionDelayManager firstSessionDelayManager;
+    private boolean isExternalUserIdRead;
     private @NonNull EventMetadata eventMetadata = new EventMetadata();
 
     @Override
@@ -175,6 +176,9 @@ public class ActivityHandler
         boolean sessionResponseProcessed;
         boolean preinstallHasBeenRead;
         Boolean foregroundOrElseBackground;
+        long sdkInitAt;
+        long sdkStartedAt;
+        String externalUserId;
 
         public boolean isEnabled() {
             return enabled;
@@ -255,6 +259,7 @@ public class ActivityHandler
 
         executor = new SingleThreadCachedScheduler("ActivityHandler");
         internalState = new InternalState();
+        internalState.sdkInitAt = System.currentTimeMillis();
 
         // enabled by default
         internalState.enabled = adjustConfig.startEnabled != null ? adjustConfig.startEnabled : true;
@@ -272,6 +277,7 @@ public class ActivityHandler
 
         executor.submit(() -> {
             // has to be read in the background
+            readExternalUserId();
             readAttributionI(adjustConfig.context);
             readThirdPartySharingResultI(adjustConfig.context);
             readActivityStateI(adjustConfig.context);
@@ -859,6 +865,31 @@ public class ActivityHandler
         ));
     }
 
+    // External user ID changes are already stored when they get here. They are not held by
+    // first session delay: they apply right away, so that every package built when the delay
+    // ends carries the external user ID set last. After that, they apply in call order.
+    @Override
+    public void setExternalUserId(final String externalUserId) {
+        executor.submit(() -> internalState.externalUserId = externalUserId);
+    }
+
+    @Override
+    public void removeExternalUserId() {
+        executor.submit(() -> internalState.externalUserId = "");
+    }
+
+    // reads the stored external user ID only once
+    // runs in the background at SDK start, or earlier if the app changes the ID first
+    @Override
+    public synchronized void readExternalUserId() {
+        if (isExternalUserIdRead) {
+            return;
+        }
+        internalState.externalUserId =
+                SharedPreferencesManager.getDefaultInstance(adjustConfig.context).getExternalUserId();
+        isExternalUserIdRead = true;
+    }
+
     @Override
     public void gdprForgetMe() {
         executor.submit(() -> firstSessionDelayManager.apiActionI(
@@ -1182,6 +1213,7 @@ public class ActivityHandler
     }
 
     void initI() {
+        internalState.sdkStartedAt = System.currentTimeMillis();
         SESSION_INTERVAL = AdjustFactory.getSessionInterval();
         SUBSESSION_INTERVAL = AdjustFactory.getSubsessionInterval();
         // get timer values
@@ -3321,6 +3353,7 @@ public class ActivityHandler
         long now = System.currentTimeMillis();
         PackageBuilder packageBuilder = new PackageBuilder(
           adjustConfig, deviceInfo, activityState, globalParameters, firstSessionDelayManager, now);
+        packageBuilder.internalState = internalState;
         ActivityPackage verificationPackage = packageBuilder.buildVerificationPackage(event, callback);
         if (verificationPackage == null) {
             logger.warn("Purchase verification aborted because verification package is null");
@@ -3691,6 +3724,7 @@ public class ActivityHandler
         long now = System.currentTimeMillis();
         PackageBuilder packageBuilder = new PackageBuilder(
                 adjustConfig, deviceInfo, activityState, globalParameters, firstSessionDelayManager, now);
+        packageBuilder.internalState = internalState;
 
         ActivityPackage activityPackage =
                 packageBuilder.buildThirdPartySharingPackage(adjustThirdPartySharing);

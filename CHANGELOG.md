@@ -1,3 +1,10 @@
+### Version 5.9.0 (16th December 2026)
+#### Added
+- Added support for external user ID, a custom value that you can assign to a user. You can set, read and remove it by calling the `setExternalUserId`, `getExternalUserId` and `removeExternalUserId` methods of the `Adjust` API.
+- Added the SDK observability parameters `sdk_init_at` and `sdk_started_at` to improve debugging capabilities.
+
+---
+
 ### Version 5.8.1 (23rd October 2026)
 #### Changed
 - Updated the Adjust Signature library version to 5.8.0.
