@@ -389,7 +389,7 @@ var Adjust = {
         if (this.adjustConfig) {
             return this.adjustConfig.getSdkPrefix();
         } else {
-            return 'web-bridge5.8.1';
+            return 'web-bridge5.9.0';
         }
     },
 
